@@ -26,8 +26,12 @@ class TestTransportBlockSize(TestCase):
         # 100 rounds down to 96. 207 rounds down to 200, then up to
         # the first table entry >= 200. The next value after 3752 is 3824.
         for n_info, expected in (
-            (Fraction(1, 2), 24), (24, 24), (100, 96), (207, 208),
-            (3752, 3752), (3776, 3824),
+            (Fraction(1, 2), 24),
+            (24, 24),
+            (100, 96),
+            (207, 208),
+            (3752, 3752),
+            (3776, 3824),
         ):
             with self.subTest(n_info=n_info):
                 self.assertEqual(tbs(n_info), expected)
@@ -64,8 +68,13 @@ class TestTransportBlockSize(TestCase):
 class TestSingleLayerPusch(TestCase):
     def test_table_one_modulation_transitions(self):
         for index, expected in (
-            (0, (2, 120)), (8, (2, 602)), (9, (2, 679)),
-            (10, (4, 340)), (16, (4, 658)), (17, (6, 438)), (28, (6, 948)),
+            (0, (2, 120)),
+            (8, (2, 602)),
+            (9, (2, 679)),
+            (10, (4, 340)),
+            (16, (4, 658)),
+            (17, (6, 438)),
+            (28, (6, 948)),
         ):
             with self.subTest(index=index):
                 self.assertEqual(mcs(index), expected)

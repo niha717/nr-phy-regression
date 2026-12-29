@@ -1,4 +1,5 @@
 """Exhaust the supported 100 × 29 × 3 PUSCH profile, separately from AI evaluation."""
+
 import argparse
 import csv
 import json
@@ -32,9 +33,15 @@ def sweep(output, limit=100):
             if expected != actual:
                 bad.append({**p, "actual": actual, "expected": expected})
     total = limit * 29 * 3
-    summary = {"sionna": sionna.__version__, "torch": torch.__version__, "total": total,
-               "passed": total - len(bad), "failures": bad, "elapsed_s": round(perf_counter()-start, 3)}
-    (output / "summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
+    summary = {
+        "sionna": sionna.__version__,
+        "torch": torch.__version__,
+        "total": total,
+        "passed": total - len(bad),
+        "failures": bad,
+        "elapsed_s": round(perf_counter() - start, 3),
+    }
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"Sionna {sionna.__version__}: {summary['passed']}/{total} match")
     return not bad
 

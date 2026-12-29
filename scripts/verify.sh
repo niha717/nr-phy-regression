@@ -10,6 +10,8 @@ if [[ ! -f "$legacy_dir/sionna/__init__.py" ]]; then
   python -m pip install --no-deps --target "$legacy_dir" sionna-no-rt==2.1.0
 fi
 PYTHONPATH="$legacy_dir" python -m nrqa.audit --legacy --output reports/old.json
+PYTHONPATH="$legacy_dir" python -m nrqa.trace --output reports/trace-old.json
+python -m nrqa.trace --output reports/trace-new.json
 python -m nrqa.sweep
-python -m nrqa.link --device "${DEVICE:-cpu}" --output reports/link
-python -m nrqa.report --old reports/old.json --new reports/new.json --link reports/link --output reports/index.html
+python -m nrqa.link --device "${DEVICE:-cpu}" --baseline evidence/cpu.json --output reports/link
+python -m nrqa.report --grid reports/grid/summary.json --triage data/triage.json

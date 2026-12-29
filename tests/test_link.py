@@ -38,10 +38,26 @@ def test_cli_fails_closed_and_writes_evidence(monkeypatch, tmp_path):
 
 def test_bler_comparison_tolerates_noise_and_flags_large_loss():
     def fixture(errors):
-        row = {"mcs": 6, "ebno_db": 4, "qm": 2, "tbs": 552, "target_rate": 449 / 1024,
-               "blocks": 256, "block_errors": errors}
-        return {"passed": True, "seed": 1, "sionna": "fixture", "points": [row],
-                "channel": "AWGN", "domain": "frequency", "prbs": 4, "layers": 1, "mcs_table": 1}
+        row = {
+            "mcs": 6,
+            "ebno_db": 4,
+            "qm": 2,
+            "tbs": 552,
+            "target_rate": 449 / 1024,
+            "blocks": 256,
+            "block_errors": errors,
+        }
+        return {
+            "passed": True,
+            "seed": 1,
+            "sionna": "fixture",
+            "points": [row],
+            "channel": "AWGN",
+            "domain": "frequency",
+            "prbs": 4,
+            "layers": 1,
+            "mcs_table": 1,
+        }
 
     ref = fixture(0)
     assert link.compare_bler(fixture(2), ref)["passed"]

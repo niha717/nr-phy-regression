@@ -1,0 +1,158 @@
+{
+  "sionna": "2.2.1",
+  "device": "cpu",
+  "pusch": [
+    {
+      "id": "P02",
+      "dmrs_re": 12,
+      "mcs_index": 8,
+      "prbs": 27,
+      "re_before_cap": 156,
+      "reference_re_per_prb": 156,
+      "reference_n_info": 4952.390625,
+      "target_tb_size": 4952.0,
+      "target_type": "int",
+      "tbs": 4992,
+      "expected": 4992,
+      "num_cb": 1
+    },
+    {
+      "id": "A23",
+      "dmrs_re": 6,
+      "mcs_index": 8,
+      "prbs": 27,
+      "re_before_cap": 162,
+      "reference_re_per_prb": 156,
+      "reference_n_info": 4952.390625,
+      "target_tb_size": 4952.0,
+      "target_type": "int",
+      "tbs": 4992,
+      "expected": 4992,
+      "num_cb": 1
+    },
+    {
+      "id": "A24",
+      "dmrs_re": 24,
+      "mcs_index": 8,
+      "prbs": 27,
+      "re_before_cap": 144,
+      "reference_re_per_prb": 144,
+      "reference_n_info": 4571.4375,
+      "target_tb_size": 4571.0,
+      "target_type": "int",
+      "tbs": 4608,
+      "expected": 4608,
+      "num_cb": 1
+    }
+  ],
+  "controls": [
+    {
+      "n_info": 4183,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 4096,
+      "expected": 4096,
+      "num_cb": 1
+    },
+    {
+      "n_info": 4184,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 4224,
+      "expected": 4224,
+      "num_cb": 1
+    },
+    {
+      "n_info": 4185,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 4224,
+      "expected": 4224,
+      "num_cb": 1
+    },
+    {
+      "n_info": 4312,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 4352,
+      "expected": 4352,
+      "num_cb": 1
+    },
+    {
+      "n_info": 4439,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 4352,
+      "expected": 4352,
+      "num_cb": 1
+    },
+    {
+      "n_info": 4440,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 4480,
+      "expected": 4480,
+      "num_cb": 1
+    },
+    {
+      "n_info": 4441,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 4480,
+      "expected": 4480,
+      "num_cb": 1
+    },
+    {
+      "n_info": 8343,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 8192,
+      "expected": 8192,
+      "num_cb": 1
+    },
+    {
+      "n_info": 8344,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 8456,
+      "expected": 8456,
+      "num_cb": 2
+    },
+    {
+      "n_info": 8345,
+      "modulation_order": 4,
+      "rate_x1024": 512,
+      "num_coded_bits": 20000,
+      "tbs": 8456,
+      "expected": 8456,
+      "num_cb": 2
+    },
+    {
+      "n_info": 4952,
+      "modulation_order": 2,
+      "rate_x1024": 602,
+      "num_coded_bits": 8424,
+      "tbs": 4992,
+      "expected": 4992,
+      "num_cb": 1
+    },
+    {
+      "n_info": 4952.390625,
+      "modulation_order": 2,
+      "rate_x1024": 602,
+      "num_coded_bits": 8424,
+      "tbs": 4992,
+      "expected": 4992,
+      "num_cb": 1
+    }
+  ]
+}

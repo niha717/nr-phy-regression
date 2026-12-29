@@ -1,4 +1,5 @@
 """Validate untrusted proposals. Only the independent oracle can label cases."""
+
 import json
 from pathlib import Path
 
@@ -32,7 +33,11 @@ def validate(obj):
             raise ValueError("Invalid scaled rate")
         expected = tbs(n, r / 1024)
     else:
-        if any(type(v) is not int for v in p.values()) or not 1 <= p["prbs"] <= 100 or p["dmrs_re"] not in (6, 12, 24):
+        if (
+            any(type(v) is not int for v in p.values())
+            or not 1 <= p["prbs"] <= 100
+            or p["dmrs_re"] not in (6, 12, 24)
+        ):
             raise ValueError("Outside supported allocation profile")
         expected = pusch_tbs(**p)
     return k, p, expected
@@ -57,18 +62,29 @@ def collect(proposals=DATA / "proposals.json"):
         seen.add(key)
         prefix = k[0].upper() if manual else "A"
         counters[prefix] += 1
-        suite.append({"id": f"{prefix}{counters[prefix]:02}", "kind": k, "inputs": p,
-                      "expected": expected, "reason": obj["reason"].strip()})
+        suite.append(
+            {
+                "id": f"{prefix}{counters[prefix]:02}",
+                "kind": k,
+                "inputs": p,
+                "expected": expected,
+                "reason": obj["reason"].strip(),
+            }
+        )
     return suite, rejected
 
 
 # Frozen risk checklist for the comparison, not a claim about all 3GPP features.
 # Pair checks require matching controls: changing several variables does not count.
 def checklist(suite):
-    unit = {(c["inputs"]["n_info"], c["inputs"]["rate_x1024"])
-            for c in suite if c["kind"] == "unit"}
-    uplink = {(p["prbs"], p["mcs_index"], p["dmrs_re"])
-              for c in suite if c["kind"] == "pusch" for p in [c["inputs"]]}
+    unit = {(c["inputs"]["n_info"], c["inputs"]["rate_x1024"]) for c in suite if c["kind"] == "unit"}
+    uplink = {
+        (p["prbs"], p["mcs_index"], p["dmrs_re"])
+        for c in suite
+        if c["kind"] == "pusch"
+        for p in [c["inputs"]]
+    }
+
     def sequence(*values):
         return all((n, 512) in unit for n in values)
 
@@ -86,7 +102,9 @@ def checklist(suite):
         "最小传输块": sequence(24),
         "小块查表间隙": sequence(199, 200),
         "带小数的分支越界": any(3824 < n < 3825 for n, _ in unit),
-        "四分之一码率临界值": any(n > 3824 and all((n, r) in unit for r in (255, 256, 257)) for n, _ in unit),
+        "四分之一码率临界值": any(
+            n > 3824 and all((n, r) in unit for r in (255, 256, 257)) for n, _ in unit
+        ),
         "量化后跨越 8424": sequence(8343, 8344, 8345),
         "MCS 表两端": {0, 28} <= {i for _, i, _ in uplink},
         "QPSK 到 16-QAM": mcs_pair(9),
@@ -99,5 +117,8 @@ def checklist(suite):
 def coverage(suite):
     base = checklist([c for c in suite if not c["id"].startswith("A")])
     full = checklist(suite)
-    return {"base": [k for k, hit in base.items() if hit],
-            "all": [k for k, hit in full.items() if hit], "total": list(full)}
+    return {
+        "base": [k for k, hit in base.items() if hit],
+        "all": [k for k, hit in full.items() if hit],
+        "total": list(full),
+    }

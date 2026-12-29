@@ -9,4 +9,5 @@ COPY nrqa nrqa
 COPY tests tests
 COPY data data
 COPY scripts scripts
+COPY evidence/cpu.json evidence/cpu.json
 CMD ["bash", "scripts/verify.sh"]

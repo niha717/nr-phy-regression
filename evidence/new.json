@@ -1,0 +1,471 @@
+{
+  "sionna": "2.2.1",
+  "torch": "2.11.0+cu128",
+  "platform": "Windows",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cases": [
+    {
+      "id": "U01",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 3823,
+        "rate_x1024": 512
+      },
+      "expected": 3824,
+      "reason": "小块分支上界前一点",
+      "actual": 3824,
+      "passed": true
+    },
+    {
+      "id": "U02",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 3824,
+        "rate_x1024": 512
+      },
+      "expected": 3824,
+      "reason": "分支等号",
+      "actual": 3824,
+      "passed": true
+    },
+    {
+      "id": "U03",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 3825,
+        "rate_x1024": 512
+      },
+      "expected": 3840,
+      "reason": "大块分支起点",
+      "actual": 3840,
+      "passed": true
+    },
+    {
+      "id": "U04",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 4183,
+        "rate_x1024": 512
+      },
+      "expected": 4096,
+      "reason": "舍入中点下方",
+      "actual": 4096,
+      "passed": true
+    },
+    {
+      "id": "U05",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 4184,
+        "rate_x1024": 512
+      },
+      "expected": 4224,
+      "reason": "精确中点 32.5，公开问题 #1189",
+      "actual": 4224,
+      "passed": true
+    },
+    {
+      "id": "U06",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 4185,
+        "rate_x1024": 512
+      },
+      "expected": 4224,
+      "reason": "舍入中点上方",
+      "actual": 4224,
+      "passed": true
+    },
+    {
+      "id": "U07",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 4312,
+        "rate_x1024": 512
+      },
+      "expected": 4352,
+      "reason": "精确中点 33.5，奇偶对照",
+      "actual": 4352,
+      "passed": true
+    },
+    {
+      "id": "P01",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 8,
+        "prbs": 26
+      },
+      "expected": 4736,
+      "reason": "固定 MCS 8，分配 26 PRB",
+      "actual": 4736,
+      "passed": true
+    },
+    {
+      "id": "P02",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 8,
+        "prbs": 27
+      },
+      "expected": 4992,
+      "reason": "固定 MCS 8，分配 27 PRB",
+      "actual": 4992,
+      "passed": true
+    },
+    {
+      "id": "P03",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 8,
+        "prbs": 28
+      },
+      "expected": 5120,
+      "reason": "固定 MCS 8，分配 28 PRB",
+      "actual": 5120,
+      "passed": true
+    },
+    {
+      "id": "A01",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 24,
+        "rate_x1024": 512
+      },
+      "expected": 24,
+      "reason": "检查小块查表的最小输入。",
+      "actual": 24,
+      "passed": true
+    },
+    {
+      "id": "A02",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 31,
+        "rate_x1024": 512
+      },
+      "expected": 24,
+      "reason": "检查最小量化区间的最后一个整数。",
+      "actual": 24,
+      "passed": true
+    },
+    {
+      "id": "A03",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 32,
+        "rate_x1024": 512
+      },
+      "expected": 32,
+      "reason": "跨入第二个小块量化区间，检查下界归属。",
+      "actual": 32,
+      "passed": true
+    },
+    {
+      "id": "A04",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 199,
+        "rate_x1024": 512
+      },
+      "expected": 192,
+      "reason": "检查查表间距由八位变为十六位前的量化结果。",
+      "actual": 192,
+      "passed": true
+    },
+    {
+      "id": "A05",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 200,
+        "rate_x1024": 512
+      },
+      "expected": 208,
+      "reason": "量化值落在相邻表项之间，检查向上查找逻辑。",
+      "actual": 208,
+      "passed": true
+    },
+    {
+      "id": "A06",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 3823.75,
+        "rate_x1024": 512
+      },
+      "expected": 3824,
+      "reason": "从小数侧逼近小块上界，检查计算顺序。",
+      "actual": 3824,
+      "passed": true
+    },
+    {
+      "id": "A07",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 3824.25,
+        "rate_x1024": 512
+      },
+      "expected": 3840,
+      "reason": "略超分支上界，检查是否在比较之前丢失小数。",
+      "actual": 3840,
+      "passed": true
+    },
+    {
+      "id": "A08",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 4440,
+        "rate_x1024": 512
+      },
+      "expected": 4480,
+      "reason": "选取另一个偶数与奇数之间的精确舍入中点，检查舍入方向。",
+      "actual": 4480,
+      "passed": true
+    },
+    {
+      "id": "A09",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 5000,
+        "rate_x1024": 255
+      },
+      "expected": 5000,
+      "reason": "检查码率略低于四分之一时的分段。",
+      "actual": 5000,
+      "passed": true
+    },
+    {
+      "id": "A10",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 5000,
+        "rate_x1024": 256
+      },
+      "expected": 5000,
+      "reason": "检查码率恰好等于四分之一时等号的归属。",
+      "actual": 5000,
+      "passed": true
+    },
+    {
+      "id": "A11",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 5000,
+        "rate_x1024": 257
+      },
+      "expected": 4992,
+      "reason": "保持信息量不变，检查码率高于四分之一的首个离散值。",
+      "actual": 4992,
+      "passed": true
+    },
+    {
+      "id": "A12",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 8343,
+        "rate_x1024": 512
+      },
+      "expected": 8192,
+      "reason": "检查量化后跨越分段阈值 8424 的前一个整数。",
+      "actual": 8192,
+      "passed": true
+    },
+    {
+      "id": "A13",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 8344,
+        "rate_x1024": 512
+      },
+      "expected": 8456,
+      "reason": "同时触发精确舍入中点与量化后的分段选择。",
+      "actual": 8456,
+      "passed": true
+    },
+    {
+      "id": "A14",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 8345,
+        "rate_x1024": 512
+      },
+      "expected": 8456,
+      "reason": "在舍入中点上方检查是否按量化值判断分段。",
+      "actual": 8456,
+      "passed": true
+    },
+    {
+      "id": "A15",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 8424,
+        "rate_x1024": 512
+      },
+      "expected": 8456,
+      "reason": "令原始信息量恰好命中分段阈值，区分原始量和量化量。",
+      "actual": 8456,
+      "passed": true
+    },
+    {
+      "id": "A16",
+      "kind": "unit",
+      "inputs": {
+        "n_info": 8425,
+        "rate_x1024": 512
+      },
+      "expected": 8456,
+      "reason": "对照阈值相邻的原始信息量，检查相同量化区间的稳定性。",
+      "actual": 8456,
+      "passed": true
+    },
+    {
+      "id": "A17",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 0,
+        "prbs": 1
+      },
+      "expected": 32,
+      "reason": "组合最小资源分配与最低 MCS，检查小块路径。",
+      "actual": 32,
+      "passed": true
+    },
+    {
+      "id": "A18",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 28,
+        "prbs": 100
+      },
+      "expected": 86040,
+      "reason": "组合测试范围内最多的资源块与最高 MCS，检查多码块分段。",
+      "actual": 86040,
+      "passed": true
+    },
+    {
+      "id": "A19",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 9,
+        "prbs": 20
+      },
+      "expected": 4096,
+      "reason": "固定资源分配，检查 QPSK 区间的最后一项。",
+      "actual": 4096,
+      "passed": true
+    },
+    {
+      "id": "A20",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 10,
+        "prbs": 20
+      },
+      "expected": 4096,
+      "reason": "跨越 QPSK 与 16QAM 的分界，检查调制阶数和码率映射。",
+      "actual": 4096,
+      "passed": true
+    },
+    {
+      "id": "A21",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 16,
+        "prbs": 20
+      },
+      "expected": 7936,
+      "reason": "固定资源分配，检查 16QAM 区间的最后一项。",
+      "actual": 7936,
+      "passed": true
+    },
+    {
+      "id": "A22",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 12,
+        "mcs_index": 17,
+        "prbs": 20
+      },
+      "expected": 7936,
+      "reason": "跨越 16QAM 与 64QAM 的分界，检查调制阶数和码率映射。",
+      "actual": 7936,
+      "passed": true
+    },
+    {
+      "id": "A23",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 6,
+        "mcs_index": 8,
+        "prbs": 27
+      },
+      "expected": 4992,
+      "reason": "减半基线参考信号开销，检查每个资源块可用资源单元的上限。",
+      "actual": 4992,
+      "passed": true
+    },
+    {
+      "id": "A24",
+      "kind": "pusch",
+      "inputs": {
+        "dmrs_re": 24,
+        "mcs_index": 8,
+        "prbs": 27
+      },
+      "expected": 4608,
+      "reason": "将基线参考信号开销翻倍，检查可用资源单元扣减逻辑。",
+      "actual": 4608,
+      "passed": true
+    }
+  ],
+  "coverage": {
+    "base": [
+      "3824 分支两侧及等号",
+      "偶数舍入中点及相邻值",
+      "奇数舍入中点",
+      "固定 MCS 的相邻 PRB"
+    ],
+    "all": [
+      "3824 分支两侧及等号",
+      "偶数舍入中点及相邻值",
+      "奇数舍入中点",
+      "固定 MCS 的相邻 PRB",
+      "最小传输块",
+      "小块查表间隙",
+      "带小数的分支越界",
+      "四分之一码率临界值",
+      "量化后跨越 8424",
+      "MCS 表两端",
+      "QPSK 到 16-QAM",
+      "16-QAM 到 64-QAM",
+      "156 RE 上限",
+      "DM-RS 开销翻倍"
+    ],
+    "total": [
+      "3824 分支两侧及等号",
+      "偶数舍入中点及相邻值",
+      "奇数舍入中点",
+      "固定 MCS 的相邻 PRB",
+      "最小传输块",
+      "小块查表间隙",
+      "带小数的分支越界",
+      "四分之一码率临界值",
+      "量化后跨越 8424",
+      "MCS 表两端",
+      "QPSK 到 16-QAM",
+      "16-QAM 到 64-QAM",
+      "156 RE 上限",
+      "DM-RS 开销翻倍"
+    ]
+  },
+  "generated": 24,
+  "accepted": 24,
+  "rejected": []
+}

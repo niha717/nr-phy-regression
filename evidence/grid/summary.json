@@ -1,0 +1,8 @@
+{
+  "sionna": "2.2.1",
+  "torch": "2.11.0+cu128",
+  "total": 8700,
+  "passed": 8700,
+  "failures": [],
+  "elapsed_s": 18.899
+}

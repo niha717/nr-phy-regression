@@ -22,8 +22,10 @@ def wilson95(errors: int, total: int) -> list[float]:
     center = errors + z * z / 2
     half = z * math.sqrt(errors * (1 - p) + z * z / 4)
     scale = total + z * z
-    return [0.0 if not errors else (center - half) / scale,
-            1.0 if errors == total else (center + half) / scale]
+    return [
+        0.0 if not errors else (center - half) / scale,
+        1.0 if errors == total else (center + half) / scale,
+    ]
 
 
 def check_curve(points: list[dict]) -> dict:
@@ -78,11 +80,23 @@ def compare_bler(current: dict, baseline: dict) -> dict:
         lower = float(beta.ppf(alpha, k, n - k + 1)) if k else 0.0
         upper = float(beta.isf(alpha, j + 1, m - j)) if j < m else 1.0
         if lower - upper > tolerance:
-            failures.append({"mcs": mcs, "ebno_db": db, "current_bler": k / n,
-                             "baseline_bler": j / m, "min_increase": lower - upper})
-    return {"passed": not failures, "failures": failures, "tolerance": tolerance,
-            "family_alpha": 0.05, "baseline_seed": baseline["seed"],
-            "baseline_sionna": baseline["sionna"]}
+            failures.append(
+                {
+                    "mcs": mcs,
+                    "ebno_db": db,
+                    "current_bler": k / n,
+                    "baseline_bler": j / m,
+                    "min_increase": lower - upper,
+                }
+            )
+    return {
+        "passed": not failures,
+        "failures": failures,
+        "tolerance": tolerance,
+        "family_alpha": 0.05,
+        "baseline_seed": baseline["seed"],
+        "baseline_sionna": baseline["sionna"],
+    }
 
 
 def _profile(mcs, db_grid, blocks, batch_size, seed):
@@ -120,15 +134,25 @@ def _profile(mcs, db_grid, blocks, batch_size, seed):
             mismatch = (bits != decoded).reshape(size, tbs)
             bit_errors += int(mismatch.sum().item())
             block_errors += int(mismatch.any(dim=1).sum().item())
-        points.append({
-            "mcs": mcs, "qm": qm, "target_rate": rate, "tbs": tbs,
-            "ebno_db": db, "noise_variance": float(noise), "seed": point_seed,
-            "blocks": blocks, "bits": blocks * tbs,
-            "bit_errors": bit_errors, "block_errors": block_errors,
-            "ber": bit_errors / (blocks * tbs), "bler": block_errors / blocks,
-            "bler_ci95": wilson95(block_errors, blocks),
-            "elapsed_s": round(perf_counter() - start, 6),
-        })
+        points.append(
+            {
+                "mcs": mcs,
+                "qm": qm,
+                "target_rate": rate,
+                "tbs": tbs,
+                "ebno_db": db,
+                "noise_variance": float(noise),
+                "seed": point_seed,
+                "blocks": blocks,
+                "bits": blocks * tbs,
+                "bit_errors": bit_errors,
+                "block_errors": block_errors,
+                "ber": bit_errors / (blocks * tbs),
+                "bler": block_errors / blocks,
+                "bler_ci95": wilson95(block_errors, blocks),
+                "elapsed_s": round(perf_counter() - start, 6),
+            }
+        )
     return points
 
 
@@ -187,11 +211,20 @@ def simulate(device="cpu", quick=False, seed=380214):
     return {
         "device": device,
         "device_name": torch.cuda.get_device_name(0) if device == "cuda" else platform.machine(),
-        "sionna": sionna.__version__, "torch": torch.__version__,
-        "channel": "AWGN", "domain": "frequency", "prbs": 4, "layers": 1, "mcs_table": 1,
-        "seed": seed, "batch_size": batch_size, "quick": quick,
+        "sionna": sionna.__version__,
+        "torch": torch.__version__,
+        "channel": "AWGN",
+        "domain": "frequency",
+        "prbs": 4,
+        "layers": 1,
+        "mcs_table": 1,
+        "seed": seed,
+        "batch_size": batch_size,
+        "quick": quick,
         "elapsed_s": round(perf_counter() - start, 6),
-        "points": points, "checks": checks, "passed": all(c["passed"] for c in checks),
+        "points": points,
+        "checks": checks,
+        "passed": all(c["passed"] for c in checks),
     }
 
 
@@ -208,8 +241,14 @@ def plot(report, path):
     ink, muted = "#12253c", "#486079"
     fig.text(0.043, 0.884, "5G NR uplink  /  AWGN", size=22, weight="bold", color=ink)
     total = sum(p["blocks"] for p in report["points"])
-    fig.text(0.044, 0.819, f"PUSCH    •    4 PRBs    •    1 layer    •    {total:,} blocks"
-             f"    •    {report['device'].upper()}", size=11, color=muted)
+    fig.text(
+        0.044,
+        0.819,
+        f"PUSCH    •    4 PRBs    •    1 layer    •    {total:,} blocks"
+        f"    •    {report['device'].upper()}",
+        size=11,
+        color=muted,
+    )
     for axis, title in [(left, "Bit error rate"), (right, "Block error rate")]:
         axis.set_title(title, loc="left", color=ink, size=14, pad=12, weight="bold")
         axis.grid(axis="y", color="#dce4ef", linewidth=0.8)
@@ -226,15 +265,37 @@ def plot(report, path):
         x = [p["ebno_db"] for p in rows]
         mod = {2: "QPSK", 4: "16-QAM", 6: "64-QAM"}[rows[0]["qm"]]
         for axis, metric in [(left, "ber"), (right, "bler")]:
-            axis.plot(x, [p[metric] for p in rows], color=color, marker=marker,
-                      markeredgecolor="white", linewidth=2, markersize=7, label=f"MCS {mcs}   {mod}")
+            axis.plot(
+                x,
+                [p[metric] for p in rows],
+                color=color,
+                marker=marker,
+                markeredgecolor="white",
+                linewidth=2,
+                markersize=7,
+                label=f"MCS {mcs}   {mod}",
+            )
         lo, hi = zip(*(p["bler_ci95"] for p in rows))
         right.fill_between(x, lo, hi, color=color, alpha=0.11, linewidth=0)
     right.set_ylim(-0.05, 1.05)
-    fig.legend(*left.get_legend_handles_labels(), loc="upper right", bbox_to_anchor=(0.971, 0.974),
-               ncol=3, frameon=False, fontsize=10, labelcolor=ink, columnspacing=1.3)
-    fig.text(0.043, 0.04, "Shading shows pointwise 95% Wilson intervals for BLER."
-             "    Zero means no errors observed in this sample.", color=muted, size=10)
+    fig.legend(
+        *left.get_legend_handles_labels(),
+        loc="upper right",
+        bbox_to_anchor=(0.971, 0.974),
+        ncol=3,
+        frameon=False,
+        fontsize=10,
+        labelcolor=ink,
+        columnspacing=1.3,
+    )
+    fig.text(
+        0.043,
+        0.04,
+        "Shading shows pointwise 95% Wilson intervals for BLER."
+        "    Zero means no errors observed in this sample.",
+        color=muted,
+        size=10,
+    )
     fig.savefig(path, dpi=160)
 
 

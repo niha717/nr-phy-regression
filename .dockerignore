@@ -3,6 +3,9 @@
 !tests/
 !data/
 !scripts/
+!evidence/
+evidence/*
+!evidence/cpu.json
 !requirements.txt
 !pyproject.toml
 **/__pycache__/

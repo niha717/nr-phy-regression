@@ -1,0 +1,643 @@
+{
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "sionna": "2.2.1",
+  "torch": "2.11.0+cu128",
+  "channel": "AWGN",
+  "domain": "frequency",
+  "prbs": 4,
+  "layers": 1,
+  "mcs_table": 1,
+  "seed": 380214,
+  "batch_size": 64,
+  "quick": false,
+  "elapsed_s": 5.742862,
+  "points": [
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": -4,
+      "noise_variance": 3.3417224884033203,
+      "seed": 3802140600,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 52874,
+      "block_errors": 256,
+      "ber": 0.37416496829710144,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.291945
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 0,
+      "noise_variance": 1.3303637504577637,
+      "seed": 3802140604,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 36758,
+      "block_errors": 256,
+      "ber": 0.2601194519927536,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.118421
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 2,
+      "noise_variance": 0.8394027352333069,
+      "seed": 3802140606,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 17223,
+      "block_errors": 233,
+      "ber": 0.12187924592391304,
+      "bler": 0.91015625,
+      "bler_ci95": [
+        0.8687984850418649,
+        0.9393866327337874
+      ],
+      "elapsed_s": 0.077598
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 4,
+      "noise_variance": 0.5296273231506348,
+      "seed": 3802140608,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.074314
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 6,
+      "noise_variance": 0.33417221903800964,
+      "seed": 3802140610,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.074604
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 8,
+      "noise_variance": 0.21084845066070557,
+      "seed": 3802140612,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.075087
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 10,
+      "noise_variance": 0.13303637504577637,
+      "seed": 3802140614,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.075437
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 12,
+      "noise_variance": 0.08394026756286621,
+      "seed": 3802140616,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.074549
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 16,
+      "noise_variance": 0.0334172248840332,
+      "seed": 3802140620,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.075831
+    },
+    {
+      "mcs": 6,
+      "qm": 2,
+      "target_rate": 0.4384765625,
+      "tbs": 552,
+      "ebno_db": 20,
+      "noise_variance": 0.013303637504577637,
+      "seed": 3802140624,
+      "blocks": 256,
+      "bits": 141312,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.086633
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": -4,
+      "noise_variance": 1.3566306829452515,
+      "seed": 3802141400,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 108789,
+      "block_errors": 256,
+      "ber": 0.314317330806213,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.091145
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 0,
+      "noise_variance": 0.5400843620300293,
+      "seed": 3802141404,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 79644,
+      "block_errors": 256,
+      "ber": 0.23011048446745563,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.075688
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 2,
+      "noise_variance": 0.3407701849937439,
+      "seed": 3802141406,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 63668,
+      "block_errors": 256,
+      "ber": 0.18395201553254437,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.074838
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 4,
+      "noise_variance": 0.21501144766807556,
+      "seed": 3802141408,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 40988,
+      "block_errors": 256,
+      "ber": 0.11842409393491124,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.074649
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 6,
+      "noise_variance": 0.13566306233406067,
+      "seed": 3802141410,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 17,
+      "block_errors": 2,
+      "ber": 4.911704881656805e-05,
+      "bler": 0.0078125,
+      "bler_ci95": [
+        0.002145090367681419,
+        0.028032768301535768
+      ],
+      "elapsed_s": 0.075123
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 8,
+      "noise_variance": 0.08559760451316833,
+      "seed": 3802141412,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.087871
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 10,
+      "noise_variance": 0.05400843545794487,
+      "seed": 3802141414,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.07382
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 12,
+      "noise_variance": 0.03407701849937439,
+      "seed": 3802141416,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.076691
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 16,
+      "noise_variance": 0.013566304929554462,
+      "seed": 3802141420,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.075493
+    },
+    {
+      "mcs": 14,
+      "qm": 4,
+      "target_rate": 0.5400390625,
+      "tbs": 1352,
+      "ebno_db": 20,
+      "noise_variance": 0.005400843918323517,
+      "seed": 3802141424,
+      "blocks": 256,
+      "bits": 346112,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.076008
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": -4,
+      "noise_variance": 0.8820890188217163,
+      "seed": 3802142000,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 168075,
+      "block_errors": 256,
+      "ber": 0.31443628771551724,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.13424
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 0,
+      "noise_variance": 0.3511659502983093,
+      "seed": 3802142004,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 130333,
+      "block_errors": 256,
+      "ber": 0.24382819983237547,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.089122
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 2,
+      "noise_variance": 0.22157074511051178,
+      "seed": 3802142006,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 111554,
+      "block_errors": 256,
+      "ber": 0.20869627035440613,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.089284
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 4,
+      "noise_variance": 0.13980168104171753,
+      "seed": 3802142008,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 92454,
+      "block_errors": 256,
+      "ber": 0.1729638110632184,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.089414
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 6,
+      "noise_variance": 0.08820889890193939,
+      "seed": 3802142010,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 67567,
+      "block_errors": 256,
+      "ber": 0.12640497784961685,
+      "bler": 1.0,
+      "bler_ci95": [
+        0.9852161435741286,
+        1.0
+      ],
+      "elapsed_s": 0.089182
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 8,
+      "noise_variance": 0.05565604940056801,
+      "seed": 3802142012,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 2435,
+      "block_errors": 75,
+      "ber": 0.0045554208572796935,
+      "bler": 0.29296875,
+      "bler_ci95": [
+        0.24060684519798303,
+        0.35145209535335437
+      ],
+      "elapsed_s": 0.08877
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 10,
+      "noise_variance": 0.03511659801006317,
+      "seed": 3802142014,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.089249
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 12,
+      "noise_variance": 0.02215707302093506,
+      "seed": 3802142016,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.089464
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 16,
+      "noise_variance": 0.00882088951766491,
+      "seed": 3802142020,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.089578
+    },
+    {
+      "mcs": 20,
+      "qm": 6,
+      "target_rate": 0.5537109375,
+      "tbs": 2088,
+      "ebno_db": 20,
+      "noise_variance": 0.0035116595681756735,
+      "seed": 3802142024,
+      "blocks": 256,
+      "bits": 534528,
+      "bit_errors": 0,
+      "block_errors": 0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "bler_ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "elapsed_s": 0.089763
+    }
+  ],
+  "checks": [
+    {
+      "mcs": 6,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "mcs": 14,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "mcs": 20,
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "passed": true,
+  "comparison": {
+    "passed": true,
+    "failures": [],
+    "tolerance": 0.02,
+    "family_alpha": 0.05,
+    "baseline_seed": 380215,
+    "baseline_sionna": "2.2.1"
+  }
+}

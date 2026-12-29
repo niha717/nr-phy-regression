@@ -39,16 +39,18 @@ def _value(row):
 def _case_table(pairs, version_cols):
     records = []
     for prior, current in pairs:
-        status = ("fixed" if current["passed"] else "fail") if not prior["passed"] else (
-            "pass" if current["passed"] else "regressed"
+        status = (
+            ("fixed" if current["passed"] else "fail")
+            if not prior["passed"]
+            else ("pass" if current["passed"] else "regressed")
         )
         inputs = "  ·  ".join(f"{k}={v}" for k, v in current["inputs"].items())
         records.append(
             f'<tr data-state="{status}"><th scope="row">{_e(current["id"])}'
-            f'<small>{_e(current["kind"])}</small></th>'
-            f'<td><code>{_e(inputs)}</code><small>{_e(current["reason"])}</small></td>'
-            f'<td>{_e(current["expected"])}</td><td>{_value(prior)}</td>'
-            f'<td>{_value(current)}</td></tr>'
+            f"<small>{_e(current['kind'])}</small></th>"
+            f"<td><code>{_e(inputs)}</code><small>{_e(current['reason'])}</small></td>"
+            f"<td>{_e(current['expected'])}</td><td>{_value(prior)}</td>"
+            f"<td>{_value(current)}</td></tr>"
         )
     return f"""
     <section id="cases"><h2>04　用例明细</h2>
@@ -63,16 +65,22 @@ def _case_table(pairs, version_cols):
       </div>
       <div class="scroll"><table>
       <thead><tr><th>编号</th><th>输入与目的</th><th>预期</th>{version_cols}</tr></thead>
-      <tbody id="rows">{''.join(records)}</tbody></table></div>
+      <tbody id="rows">{"".join(records)}</tbody></table></div>
       <p>传输块大小以 bit 计。rate_x1024 为目标码率乘以 1024 的结果。打印时包含全部用例。</p>
     </section>"""
 
 
 _NOTES = {
-    "U05": ("量化中点", "函数直接接收 4184。扣除 24 后，4160 ÷ 128 = 32.5。"
-            "按规范取 33 级，得到 4224 bit。取最近偶数会少算 128 bit。"),
-    "P02": ("上行配置", "27 个 PRB、MCS 8 对应 4952.390625。保留小数时结果高于中点，"
-            "过早截断会让中间量落到 38.5 级。结合 U05 可区分截断与舍入影响。"),
+    "U05": (
+        "量化中点",
+        "函数直接接收 4184。扣除 24 后，4160 ÷ 128 = 32.5。"
+        "按规范取 33 级，得到 4224 bit。取最近偶数会少算 128 bit。",
+    ),
+    "P02": (
+        "上行配置",
+        "27 个 PRB、MCS 8 对应 4952.390625。保留小数时结果高于中点，"
+        "过早截断会让中间量落到 38.5 级。结合 U05 可区分截断与舍入影响。",
+    ),
 }
 
 
@@ -84,14 +92,14 @@ def _focus(pairs, version_cols):
             name, note = _NOTES[key]
             rows.append(
                 f'<tr><th scope="row">{_e(key)}<small>{name}</small></th>'
-                f'<td>{note}</td><td>{_e(current["expected"])}</td>'
-                f'<td>{_value(prior)}</td><td>{_value(current)}</td></tr>'
+                f"<td>{note}</td><td>{_e(current['expected'])}</td>"
+                f"<td>{_value(prior)}</td><td>{_value(current)}</td></tr>"
             )
     if not rows:
         return "<p>本次未包含 U05 和 P02 两条对照用例。</p>"
     return f"""<div class="scroll"><table>
       <thead><tr><th>编号</th><th>独立计算依据</th><th>预期</th>{version_cols}</tr></thead>
-      <tbody>{''.join(rows)}</tbody></table></div>"""
+      <tbody>{"".join(rows)}</tbody></table></div>"""
 
 
 def _coverage(run):
@@ -104,15 +112,15 @@ def _coverage(run):
         percent = len(covered) * 100 / len(rules)
         chart.append(
             f'<div class="bar"><b>{title}</b><span><i style="width:{percent:.3f}%"></i></span>'
-            f'<strong>{len(covered)} / {len(rules)}</strong></div>'
+            f"<strong>{len(covered)} / {len(rules)}</strong></div>"
         )
     added = "、".join(_e(item) for item in sorted(full - base)) or "无"
     gaps = "、".join(_e(item) for item in sorted(rules - full)) or "无"
     return f"""
     <section><h2>02　场景覆盖</h2>
-      <p>AI 提议 {_e(run['generated'])} 条，经校验接收 {_e(run['accepted'])} 条，
-         拒绝 {len(run['rejected'])} 条。按预定义规则去重计数，代码覆盖率另计。</p>
-      {''.join(chart)}
+      <p>AI 提议 {_e(run["generated"])} 条，经校验接收 {_e(run["accepted"])} 条，
+         拒绝 {len(run["rejected"])} 条。按预定义规则去重计数，代码覆盖率另计。</p>
+      {"".join(chart)}
       <p><b>新增覆盖　</b>{added}</p><p><b>尚未覆盖　</b>{gaps}</p>
     </section>"""
 
@@ -134,30 +142,32 @@ def _link_section(link, png):
         notes = "、".join(_e(x) for x in check["failures"])
         rows.append(
             f'<tr><th scope="row">{_e(check["mcs"])}</th><td>{_e(low["tbs"])}</td>'
-            f'<td>{_e(low["block_errors"])} / {_e(low["blocks"])}</td>'
-            f'<td>{_e(high["block_errors"])} / {_e(high["blocks"])}</td>'
-            f'<td>{float(high["bler_ci95"][1]):.2%}</td>'
+            f"<td>{_e(low['block_errors'])} / {_e(low['blocks'])}</td>"
+            f"<td>{_e(high['block_errors'])} / {_e(high['blocks'])}</td>"
+            f"<td>{float(high['bler_ci95'][1]):.2%}</td>"
             f'<td class="{css}">{label}<small>{notes}</small></td></tr>'
         )
     compare = ""
     if "comparison" in link:
         test = link["comparison"]
-        compare = (f'<p>与 Sionna {_e(test["baseline_sionna"])} 基线比对，'
-                   f'基线种子 {_e(test["baseline_seed"])}。'
-                   f'BLER 容差 {float(test["tolerance"]) * 100:g} 个百分点，'
-                   f'{len(test["failures"])} 个采样点超限。</p>')
+        compare = (
+            f"<p>与 Sionna {_e(test['baseline_sionna'])} 基线比对，"
+            f"基线种子 {_e(test['baseline_seed'])}。"
+            f"BLER 容差 {float(test['tolerance']) * 100:g} 个百分点，"
+            f"{len(test['failures'])} 个采样点超限。</p>"
+        )
     return f"""
     <section id="link"><h2>03　上行链路仿真　{verdict}</h2>
-      <p>Sionna {_e(link['sionna'])}　·　{_e(link['channel'])}　·　{_e(link['prbs'])} PRB　·　
-        {_e(link['layers'])} 层　·　MCS 表 {_e(link['mcs_table'])}　·　{_e(link['device_name'])}</p>
+      <p>Sionna {_e(link["sionna"])}　·　{_e(link["channel"])}　·　{_e(link["prbs"])} PRB　·　
+        {_e(link["layers"])} 层　·　MCS 表 {_e(link["mcs_table"])}　·　{_e(link["device_name"])}</p>
       <p>{len(points)} 个采样点，累计 {blocks:,} 个传输块、{bits:,} 个信息比特。
-        随机种子 {_e(link['seed'])}，仿真耗时 {float(link['elapsed_s']):.2f} 秒。</p>
+        随机种子 {_e(link["seed"])}，仿真耗时 {float(link["elapsed_s"]):.2f} 秒。</p>
       <figure><img alt="不同 MCS 下误码率和误块率随每比特能量与噪声功率谱密度之比的变化"
         src="data:image/png;base64,{image}"><figcaption>阴影显示误块率的逐点 95% Wilson 置信区间。
         零错误只表示当前样本没有观察到错误。</figcaption></figure>
       <div class="scroll"><table class="ends"><thead><tr>
         <th>MCS</th><th>TBS（bit）</th><th>−4 dB 错块 / 总块</th><th>20 dB 错块 / 总块</th>
-        <th>20 dB 置信上限</th><th>端点检查</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+        <th>20 dB 置信上限</th><th>端点检查</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
       <p>−4 dB 的误块率置信下限须高于 50%，20 dB 的上限须低于 25%，且高信噪比端的误码率须更低。</p>
       {compare}
     </section>"""
@@ -203,7 +213,13 @@ figure{margin:16px 0}img{display:block;width:100%;height:auto}figcaption{font-si
 input,select{font:inherit;border:1px solid #a2b3c4;border-radius:5px;padding:6px 10px;color:inherit;background:white}
 input{width:280px;max-width:100%}output{color:var(--muted);font-size:14px}
 @media(max-width:700px){main{margin:0}.grid{grid-template-columns:1fr 1fr}section{padding-block:22px}
-  .scroll{border-right:2px solid #ccdae7}input{width:100%}h2{font-size:19px}}
+  input{width:100%}h2{font-size:19px}.eyebrow{font-size:10px;letter-spacing:0.06em}
+  table{min-width:0;font-size:13px}thead th{font-size:11px}th,td{padding:8px 4px}
+  table:not(.ends) :is(td,th):nth-child(2){width:auto}
+  table:not(.ends) td:nth-child(2){overflow-wrap:anywhere}
+  .scroll table.ends{min-width:610px}code{font-size:11px;overflow-wrap:anywhere}
+  thead th{white-space:normal}small{font-size:11px}td strong{white-space:nowrap}
+  details td:last-child{text-align:left}}
 @page{size:A4;margin:14mm}
 @media print{
   body,main{margin:0;background:white;box-shadow:none;font-size:10pt}
@@ -240,7 +256,31 @@ refresh();
 """
 
 
-def render(old, new, link, png):
+def _extra(old, new, grid, triage):
+    sections = []
+    if grid is not None:
+        if grid["sionna"] != new["sionna"] or grid["total"] != grid["passed"] + len(grid["failures"]):
+            raise ValueError("Inconsistent sweep metadata")
+        sections.append(f"""<h3>配置扫描</h3>
+        <p>另对 1 至 {grid["total"] // 87} 个 PRB、MCS 0 至 28、每个 PRB 扣除 6、12 或 24 个 DM-RS 资源单元的组合逐一比对。
+        <b>{grid["passed"]:,} / {grid["total"]:,}</b> 组符合参考值。扫描覆盖了部分上表输入，两组数量不相加。</p>""")
+    if triage is not None:
+        valid = {c["id"] for run in [old, new] for c in run["cases"] if not c["passed"]}
+        if valid != {r["id"] for r in triage} or len(triage) != len(valid):
+            raise ValueError("Unexpected triage IDs")
+        rows = "".join(
+            f"<tr><th>{_e(r['id'])}</th><td>{_e(r['hypothesis'])}</td>"
+            f"<td>{_e(r['next_check'])}</td></tr>"
+            for r in triage
+        )
+        sections.append(f"""<details><summary>查看 {len(triage)} 条 AI 辅助归因建议</summary>
+        <p>以下内容来自模型对失败日志的分析，未参与测试判定。根因需由独立回放验证。</p>
+        <div class="scroll"><table><thead><tr><th>编号</th><th>假设</th><th>验证方法</th></tr></thead>
+        <tbody>{rows}</tbody></table></div></details>""")
+    return "".join(sections)
+
+
+def render(old, new, link, png, grid=None, triage=None):
     """Return a standalone document. No data from the runs enter executable JS."""
     pairs = _pair(old, new)
     a, b = _e(old["sionna"]), _e(new["sionna"])
@@ -253,8 +293,7 @@ def render(old, new, link, png):
     failures = "、".join(_e(y["id"]) for _, y in pairs if not y["passed"])
     summary = f"仍有失败用例　{failures}" if failures else "新版全部用例与参考值一致。"
     env = "　/　".join(
-        f'Sionna {_e(r["sionna"])} · PyTorch {_e(r["torch"])} · {_e(r["platform"])}'
-        for r in (old, new)
+        f"Sionna {_e(r['sionna'])} · PyTorch {_e(r['torch'])} · {_e(r['platform'])}" for r in (old, new)
     )
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -274,6 +313,7 @@ def render(old, new, link, png):
 <p><b>{summary}</b> 两版使用相同输入和独立计算的预期值。下表以 bit 为单位，
 同一个舍入问题可能影响多条用例。</p>
 {_focus(pairs, headers)}
+{_extra(old, new, grid, triage)}
 <p>参考
 <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.02.00_60/ts_138214v180200p.pdf#page=42">3GPP TS 38.214 V18.2.0 §5.1.3.2</a>、
 <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.02.00_60/ts_138214v180200p.pdf#page=218">§6.1.4.2</a>
@@ -293,12 +333,15 @@ def main(argv=None):
     parser.add_argument("--new", type=Path, default=Path("reports/new.json"))
     parser.add_argument("--link", type=Path, default=Path("reports/link"))
     parser.add_argument("--output", type=Path, default=Path("reports/index.html"))
+    parser.add_argument("--grid", type=Path)
+    parser.add_argument("--triage", type=Path)
     args = parser.parse_args(argv)
     paths = (args.old, args.new, args.link / "results.json", args.link / "curves.png")
-    if args.output.resolve() in {p.resolve() for p in paths}:
+    if args.output.resolve() in {p.resolve() for p in (*paths, args.grid, args.triage) if p}:
         parser.error("Choose an output path distinct from the input files")
     old, new, link = (json.loads(p.read_text(encoding="utf-8")) for p in paths[:3])
-    report = render(old, new, link, paths[3].read_bytes())
+    extra = [json.loads(p.read_text(encoding="utf-8")) if p else None for p in (args.grid, args.triage)]
+    report = render(old, new, link, paths[3].read_bytes(), *extra)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report, encoding="utf-8")
     print(args.output)
