@@ -82,25 +82,7 @@ python -m nrqa.link --device cuda --baseline reports/cpu/results.json --output r
 
 最后一步需安装与驱动匹配的 CUDA 版 PyTorch。本次使用 `torch==2.11.0+cu128`。无 GPU 时将最后一条命令中的 `cuda` 换成 `cpu`。两次运行的随机种子不同，记录的时间包含收发机初始化，不用于推断硬件加速比。
 
-### AI 辅助流程
 
-[10 条基线](data/baseline.json)源于事先制定的边界向量。开发时使用 Codex 对照基线与遗漏的风险点生成 [24 条候选](data/proposals.json)，并在回放后就失败日志给出 [5 条待验证的分析](data/triage.json)。候选经字段约束、去重、独立求值和仿真验证。这个对比说明补齐指定清单的效果，没有测量人力节省或随机生成的平均收益。
-
-默认只回放保存的模型输出，无需密钥。两个命令均要求目标文件尚不存在。
-
-```bash
-python -m nrqa.assistant propose --output reports/candidates.json
-python -m nrqa.assistant triage --old evidence/old.json --new evidence/new.json --output reports/hypotheses.json
-```
-
-可用 `--prompt-only` 导出提示词，或用 `--input` 导入另一份模型输出。若本机已启动兼容 Chat Completions 的服务，可显式传入地址与模型名，例如以下命令。按需通过 `NRQA_API_KEY` 环境变量提供密钥。只向可信地址发送实验输入，禁止在仓库中保存密钥。
-
-```bash
-python -m nrqa.assistant propose --endpoint http://localhost:8000/v1/chat/completions --model YOUR_MODEL --output reports/fresh.json
-python -m nrqa.audit --proposals reports/fresh.json --output reports/fresh-audit.json
-```
-
-模型输出不能携带预期值，也不能改变测试结论。`nrqa.oracle` 使用有理数和整数运算独立计算结果。`nrqa.trace` 记录 PUSCH 接口实际传入的参数，验证假设。[版本对比说明](docs/issue-1189.md)列出了支持和限制每条推断的证据。
 
 ## 参考资料
 
