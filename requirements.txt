@@ -1,0 +1,10 @@
+# Install torch first from the appropriate CPU/CUDA wheel index. See README.
+torch==2.11.0
+sionna-no-rt==2.2.1
+numpy==2.6.0
+scipy==1.18.1
+matplotlib==3.11.2
+h5py==3.16.0
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8

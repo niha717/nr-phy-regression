@@ -1,0 +1,28 @@
+name: NR regression
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build isolated CPU environment
+        run: docker build -t nr-phy:ci .
+      - name: Test both versions and simulate PUSCH
+        run: |
+          mkdir -p reports
+          docker run --rm --network none -v "$PWD/reports:/lab/reports" nr-phy:ci
+      - name: Archive raw measurements and HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nr-phy-evidence
+          path: reports/
+          if-no-files-found: warn

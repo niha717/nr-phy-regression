@@ -1,0 +1,8 @@
+*
+!nrqa/
+!tests/
+!data/
+!scripts/
+!requirements.txt
+!pyproject.toml
+**/__pycache__/
