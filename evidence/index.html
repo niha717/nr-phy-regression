@@ -47,8 +47,9 @@ input{width:280px;max-width:100%}output{color:var(--muted);font-size:14px}
   table:not(.ends) :is(td,th):nth-child(2){width:auto}
   table:not(.ends) td:nth-child(2){overflow-wrap:anywhere}
   .scroll table.ends{min-width:610px}code{font-size:11px;overflow-wrap:anywhere}
-  thead th{white-space:normal}small{font-size:11px}td strong{white-space:nowrap}
-  details td:last-child{text-align:left}}
+  small{font-size:11px}td strong,tbody th,td:nth-child(3){white-space:nowrap}
+  details td:last-child{text-align:left;white-space:normal}
+  details td:nth-child(2){width:47%}}
 @page{size:A4;margin:14mm}
 @media print{
   body,main{margin:0;background:white;box-shadow:none;font-size:10pt}

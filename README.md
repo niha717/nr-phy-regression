@@ -48,6 +48,28 @@ bash scripts/verify.sh
 
 脚本使用 Python 独立进程加载 `.legacy` 内的历史包，两个版本共享同一套锁定的直接依赖。历史回放要求 2.1.0 的 U05 与 P02 精确复现已知差异。新版有任何 TBS 偏差，或实际版本不符，均使对应步骤失败。`reports/` 保存本轮结果，`evidence/` 是随代码发布的实测快照。
 
+### Windows 快速复现
+
+在仓库根目录打开 PowerShell。以下命令使用虚拟环境内的解释器，无须更改脚本执行策略。已安装依赖时从设置 `$python` 开始，跳过安装步骤即可。
+
+```powershell
+py -3.12 -m venv .venv
+$python = (Resolve-Path .venv/Scripts/python.exe).Path
+& $python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+& $python -m pip install -r requirements.txt
+& $python -m pip install --no-deps --target .legacy sionna-no-rt==2.1.0
+& $python -m pytest -q
+& $python -m nrqa.audit --output reports/new.json
+$previous = $env:PYTHONPATH
+try {
+    $env:PYTHONPATH = (Resolve-Path .legacy).Path
+    & $python -m nrqa.audit --legacy --output reports/old.json
+} finally { $env:PYTHONPATH = $previous }
+& $python -m nrqa.sweep
+& $python -m nrqa.link --device cpu --baseline evidence/cpu.json
+& $python -m nrqa.report --grid reports/grid/summary.json --triage data/triage.json
+```
+
 ### 单步运行与 CUDA
 
 ```bash
